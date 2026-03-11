@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Quiz Reviewer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- PapaParse: robust RFC 4180-compliant CSV parser -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>CSV Quiz Reviewer</h1>
+    <p class="subtitle">
+      Paste LLM-generated CSV below. Expected columns:
+      <code>Question, Correct Answer, Wrong Answer 1, Wrong Answer 2, Wrong Answer 3</code>
+    </p>
+
+    <!-- Input area -->
+    <div class="input-section">
+      <textarea
+        id="csvInput"
+        placeholder="Paste your CSV text here…"
+        spellcheck="false"
+      ></textarea>
+      <div class="btn-row">
+        <button id="parseBtn" class="btn btn-primary">Parse</button>
+        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div id="summary" class="summary hidden">
+      <div class="summary-item">
+        <span class="label">Total records</span>
+        <span id="countTotal" class="value">0</span>
+      </div>
+      <div class="summary-item valid">
+        <span class="label">Valid rows</span>
+        <span id="countValid" class="value">0</span>
+      </div>
+      <div class="summary-item invalid">
+        <span class="label">Invalid rows</span>
+        <span id="countInvalid" class="value">0</span>
+      </div>
+      <div class="summary-actions">
+        <label class="checkbox-label">
+          <input type="checkbox" id="excludeHeader" />
+          Exclude header when copying
+        </label>
+        <button id="copyBtn" class="btn btn-copy">Copy valid rows (TSV)</button>
+        <span id="copyFeedback" class="copy-feedback"></span>
+      </div>
+    </div>
+
+    <!-- Results table -->
+    <div id="tableWrapper" class="table-wrapper hidden">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Correct Answer</th>
+            <th>Wrong Answer 1</th>
+            <th>Wrong Answer 2</th>
+            <th>Wrong Answer 3</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Invalid rows detail -->
+    <div id="invalidSection" class="invalid-section hidden">
+      <h2>Invalid Row Details</h2>
+      <div id="invalidList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
